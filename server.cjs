@@ -77,5 +77,13 @@ const server = http.createServer(async (req, res) => {
 
 // Railway sets PORT and needs 0.0.0.0; locally defaults to 127.0.0.1:8080.
 const port = Number(process.env.PORT) || 8080, host = process.env.PORT ? '0.0.0.0' : '127.0.0.1';
-if (require.main === module) server.listen(port, host, () => console.log(`NCN site: http://${host}:${port}`));
+if (require.main === module) {
+  server.listen(port, host, () => console.log(`NCN site: http://${host}:${port}`));
+  // Railway sends SIGTERM when a newer deploy replaces this one; exit cleanly so it is not reported as a crash.
+  for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => {
+    console.log(`${sig} received, shutting down`);
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 5000).unref();
+  });
+}
 module.exports = server;
