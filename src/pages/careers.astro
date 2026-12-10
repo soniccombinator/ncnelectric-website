@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import LeadForm from '../components/LeadForm.astro';
 // Openings come from src/content/openings/*.md. With no files, the page invites people to join the talent network.
 const openings = (await getCollection('openings')).sort((a, b) => (b.data.posted?.getTime() ?? 0) - (a.data.posted?.getTime() ?? 0));
 const perks = [
@@ -16,7 +15,7 @@ const roles = ['Electricians', 'Apprentices', 'Helpers', 'Foremen', 'Estimators'
 ---
 <Base title="Careers" description="Build your career with NCN Electric. Electricians, apprentices, foremen, project managers and office roles in Southwest Florida." image="hero/construction-2.jpg">
   <PageHero eyebrow="Careers" title="Build what Southwest Florida runs on." lead="NCN is always looking for great people: apprentices, electricians, foremen, project leaders and office pros." image="hero/construction-2.jpg">
-    <div class="btn-row" style="margin-top:12px"><a class="btn btn-primary" href="#apply">Join our talent network <span class="arrow">&rarr;</span></a></div>
+    <div class="btn-row" style="margin-top:12px"><a class="btn btn-primary" href="#apply">How to apply <span class="arrow">&rarr;</span></a></div>
   </PageHero>
 
   <section class="section">
@@ -32,7 +31,7 @@ const roles = ['Electricians', 'Apprentices', 'Helpers', 'Foremen', 'Estimators'
       {openings.length === 0 ? (
         <div class="empty card reveal">
           <Icon name="hardhat" size={40} />
-          <div><h3>We are always accepting applications</h3><p class="muted">We hire throughout the year. Join our talent network below and we'll reach out when a role fits.</p>
+          <div><h3>We are always accepting applications</h3><p class="muted">We hire throughout the year. Email us your resume and we'll reach out when a role fits.</p>
             <div class="roles">{roles.map((r) => <span class="pill">{r}</span>)}</div></div>
         </div>
       ) : (
@@ -44,14 +43,13 @@ const roles = ['Electricians', 'Apprentices', 'Helpers', 'Foremen', 'Estimators'
   </section>
 
   <section class="section" id="apply">
-    <div class="container split">
-      <div class="reveal">
+    <div class="container">
+      <div class="apply card reveal">
         <span class="eyebrow">Apply</span>
         <h2>Join our talent network.</h2>
-        <p class="lead">Tell us about yourself and attach your resume. We review every application and keep strong candidates on file for upcoming projects.</p>
-        <p class="muted">Questions about careers? Email <a href="mailto:BD@ncnelectric.com">BD@ncnelectric.com</a>.</p>
+        <p class="lead">Email your resume to <a href="mailto:BD@ncnelectric.com?subject=Careers%20application">BD@ncnelectric.com</a> and tell us a little about your experience. We review every application and keep strong candidates on file for upcoming projects.</p>
+        <a class="btn btn-primary" href="mailto:BD@ncnelectric.com?subject=Careers%20application">Email your resume <span class="arrow">&rarr;</span></a>
       </div>
-      <div class="card reveal" style="--d:.08s"><LeadForm kind="careers" /></div>
     </div>
   </section>
 </Base>
@@ -62,5 +60,6 @@ const roles = ['Electricians', 'Apprentices', 'Helpers', 'Foremen', 'Estimators'
   .roles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .jobs { display: grid; gap: 16px; }
   .job { display: flex; justify-content: space-between; gap: 24px; align-items: center; }
-  .split { align-items: start; }
+  .apply { max-width: 760px; margin: 0 auto; padding: 44px; text-align: center; }
+  .apply .lead { margin: 12px 0 24px; }
 </style>
